@@ -3,7 +3,7 @@ package com.eu.habbo.galaxyservers.commands;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
-import com.eu.habbo.galaxyservers.GalaxyPanel;
+import com.eu.habbo.galaxyservers.Galaxy;
 
 public class ShowOnlinesCommand extends Command {
     public ShowOnlinesCommand(String permission, String[] keys) {
@@ -14,7 +14,7 @@ public class ShowOnlinesCommand extends Command {
 
         String s = Emulator.getTexts().getValue("commands.texts.cmd_onlines")
                 .replace("%users%", String.valueOf(Emulator.getGameEnvironment().getHabboManager().getOnlineCount()))
-                .replace("%pico%", String.valueOf(GalaxyPanel.INSTANCE.MaxUsersOn));
+                .replace("%pico%", String.valueOf(Galaxy.INSTANCE.MaxUsersOn));
 
         gameClient.getHabbo().whisper(s);
         return true;

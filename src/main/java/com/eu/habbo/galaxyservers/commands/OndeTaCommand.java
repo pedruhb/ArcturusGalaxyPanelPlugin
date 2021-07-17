@@ -3,7 +3,7 @@ package com.eu.habbo.galaxyservers.commands;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
-import com.eu.habbo.galaxyservers.GalaxyPanel;
+import com.eu.habbo.galaxyservers.Galaxy;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.events.users.UserExitRoomEvent;
@@ -14,7 +14,7 @@ public class OndeTaCommand extends Command implements EventListener
 
     public OndeTaCommand(final String permission, final String[] keys) {
         super(permission, keys);
-        Emulator.getPluginManager().registerEvents(GalaxyPanel.INSTANCE, this);
+        Emulator.getPluginManager().registerEvents(Galaxy.INSTANCE, this);
     }
 
     public boolean handle(final GameClient gameClient, final String[] strings) throws Exception {

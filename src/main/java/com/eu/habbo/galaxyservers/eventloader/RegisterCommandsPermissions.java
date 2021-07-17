@@ -1,7 +1,7 @@
 package com.eu.habbo.galaxyservers.eventloader;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.galaxyservers.GalaxyPanel;
+import com.eu.habbo.galaxyservers.Galaxy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -12,7 +12,7 @@ import java.sql.SQLException;
 
 public class RegisterCommandsPermissions {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(GalaxyPanel.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(Galaxy.class);
 
     public static void checkDatabase() {
         LOGGER.info("[PHB Plugin] - Carregando permissoes...");

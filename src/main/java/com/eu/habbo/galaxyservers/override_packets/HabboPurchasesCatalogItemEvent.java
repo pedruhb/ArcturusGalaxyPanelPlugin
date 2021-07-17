@@ -182,6 +182,7 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                     }
                 }
 
+
                 /// Remove emblema.
                 if(itembuy.getInteractionType().getType() == InteractionCorPrefixo.class || itembuy.getInteractionType().getType() == InteractionCorNome.class || itembuy.getInteractionType().getType() == InteractionVipRank.class ||
                         itembuy.getInteractionType().getType() == InteractionVipRankRemover.class){

@@ -27,12 +27,9 @@ import com.eu.habbo.galaxyservers.override_packets.prefixonome.OverrideRoomUserS
 import com.eu.habbo.galaxyservers.override_packets.prefixonome.OverrideRoomUserTalkEvent;
 import com.eu.habbo.galaxyservers.override_packets.prefixonome.OverrideRoomUserWhisperEvent;
 import com.eu.habbo.galaxyservers.room.RoomLoaded;
-import com.eu.habbo.galaxyservers.utils.RoomCacheManager;
 import com.eu.habbo.galaxyservers.utils.SimpleCacheManager;
 
 import com.eu.habbo.galaxyservers.wireds.WiredHandler;
-import com.eu.habbo.galaxyservers.wireds.ativadores.WiredTriggerDuploClickDistante;
-import com.eu.habbo.galaxyservers.wireds.ativadores.WiredTriggerHabboExitsRoom;
 import com.eu.habbo.galaxyservers.wireds.condicoes.*;
 import com.eu.habbo.galaxyservers.wireds.efeitos.*;
 import com.eu.habbo.plugin.EventHandler;
@@ -43,7 +40,6 @@ import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
 import com.eu.habbo.plugin.events.furniture.FurniturePlacedEvent;
 import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
 import com.eu.habbo.plugin.events.navigator.NavigatorRoomDeletedEvent;
-import com.eu.habbo.plugin.events.rooms.RoomLoadedEvent;
 import com.eu.habbo.plugin.events.users.*;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
 import gnu.trove.map.hash.THashMap;
@@ -61,9 +57,9 @@ import static com.eu.habbo.galaxyservers.eventloader.PluginDatabaseRegister.chec
 import static com.eu.habbo.galaxyservers.eventloader.RegisterCommandsPermissions.checkDatabase;
 import static com.eu.habbo.galaxyservers.eventloader.loadAll.loadAll;
 
-public class GalaxyPanel extends HabboPlugin implements EventListener {
-    public static GalaxyPanel INSTANCE = null;
-    private static final Logger LOGGER = LoggerFactory.getLogger(GalaxyPanel.class);
+public class Galaxy extends HabboPlugin implements EventListener {
+    public static Galaxy INSTANCE = null;
+    private static final Logger LOGGER = LoggerFactory.getLogger(Galaxy.class);
 
     public String PHBPluginVersion = "0.1";
 
@@ -180,7 +176,7 @@ public class GalaxyPanel extends HabboPlugin implements EventListener {
             Timer timer = new Timer();
             timer.schedule(new TimerTask() {
                 public void run() {
-                    GalaxyPanel.Peak();
+                    Galaxy.Peak();
                 }
             }, 0, Emulator.getConfig().getInt("phbplugin.peak.time") * 1000);
         }
@@ -253,11 +249,6 @@ public class GalaxyPanel extends HabboPlugin implements EventListener {
                 cancelado = true;
             }
         }
-
-        if(cancelado == false){
-            WiredHandler.handle(WiredTriggerType.EXIT_ROOM, event.habbo.getRoomUnit(), event.habbo.getHabboInfo().getCurrentRoom(), null);
-        }
-
     }
 
     @EventHandler
@@ -330,10 +321,6 @@ public class GalaxyPanel extends HabboPlugin implements EventListener {
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habboownsfurni", WiredConditionHabboOwnsFurni.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habbonotownsbadge", WiredConditionNotHabboOwnsBadge.class));
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_cdn_habboownsbadge", WiredConditionHabboOwnsBadge.class));
-
-        /// Ativadores Wired
-        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_duplocliquenomobi", WiredTriggerDuploClickDistante.class));
-        Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("wf_trg_habbosaidoquarto", WiredTriggerHabboExitsRoom.class));
 
         /// Botem
         Emulator.getGameEnvironment().getItemManager().addItemInteraction(new ItemInteraction("botem_leg", InteractionBotemPlanet.class));

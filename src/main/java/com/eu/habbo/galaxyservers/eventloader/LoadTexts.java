@@ -1,12 +1,12 @@
 package com.eu.habbo.galaxyservers.eventloader;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.galaxyservers.GalaxyPanel;
+import com.eu.habbo.galaxyservers.Galaxy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class LoadTexts {
-    private static final Logger LOGGER = LoggerFactory.getLogger(GalaxyPanel.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(Galaxy.class);
 
     public static void loadTexts() {
         try {
@@ -114,7 +114,7 @@ public class LoadTexts {
             Emulator.getTexts().register("commands.description.cmd_amarrar", ":amarrar user");
             Emulator.getTexts().register("commands.texts.cmd_amarrar.error", "O usuário que você quer amarrar está longe demais.");
             Emulator.getTexts().register("commands.texts.cmd_amarrar.amarrando", "*Amarrando %username%*");
-            Emulator.getTexts().register("commands.texts.cmd_amarrar.desamarrando", "*Amarrando %username%*");
+            Emulator.getTexts().register("commands.texts.cmd_amarrar.desamarrando", "*Desamarrando %username%*");
 
             Emulator.getTexts().register("commands.keys.cmd_bater", "bater");
             Emulator.getTexts().register("commands.description.cmd_bater", ":bater user");

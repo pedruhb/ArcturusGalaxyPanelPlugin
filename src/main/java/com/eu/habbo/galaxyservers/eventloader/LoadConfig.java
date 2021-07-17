@@ -1,12 +1,12 @@
 package com.eu.habbo.galaxyservers.eventloader;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.galaxyservers.GalaxyPanel;
+import com.eu.habbo.galaxyservers.Galaxy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class LoadConfig {
-    private static final Logger LOGGER = LoggerFactory.getLogger(GalaxyPanel.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(Galaxy.class);
 
     public static void loadConfig() {
         try {

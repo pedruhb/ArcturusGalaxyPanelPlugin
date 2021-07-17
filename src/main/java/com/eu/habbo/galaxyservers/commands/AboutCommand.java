@@ -5,7 +5,7 @@ import com.eu.habbo.habbohotel.catalog.CatalogManager;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.messages.outgoing.generic.alerts.MessagesForYouComposer;
-import com.eu.habbo.galaxyservers.GalaxyPanel;
+import com.eu.habbo.galaxyservers.Galaxy;
 
 import java.util.Collections;
 import java.util.concurrent.TimeUnit;
@@ -29,13 +29,13 @@ public class AboutCommand extends Command {
         long minute = TimeUnit.SECONDS.toMinutes(seconds) - (TimeUnit.SECONDS.toHours(seconds) * 60);
         long second = TimeUnit.SECONDS.toSeconds(seconds) - (TimeUnit.SECONDS.toMinutes(seconds) * 60);
 
-        String message = "<b>Arcturus Morningstar + PHBPlugin v"+ GalaxyPanel.INSTANCE.PHBPluginVersion+"</b>\r\n";
+        String message = "<b>Arcturus Morningstar + PHBPlugin v"+ Galaxy.INSTANCE.PHBPluginVersion+"</b>\r\n";
 
         if (Emulator.getConfig().getBoolean("info.shown", true)) {
             message += "<b>"+Emulator.getTexts().getValue("commands.text.cmd_about.estatisticashotel")+"</b>\r" +
                     "- "+Emulator.getTexts().getValue("commands.text.cmd_about.userson")+": " + Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "\r" +
                     "- "+Emulator.getTexts().getValue("commands.text.cmd_about.quartosativos")+": " + Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size() + "\r" +
-                    "- "+Emulator.getTexts().getValue("commands.text.cmd_about.pico")+": " + GalaxyPanel.INSTANCE.MaxUsersOn + "\r" +
+                    "- "+Emulator.getTexts().getValue("commands.text.cmd_about.pico")+": " + Galaxy.INSTANCE.MaxUsersOn + "\r" +
                     "- "+Emulator.getTexts().getValue("commands.text.cmd_about.loja")+":  " + Emulator.getTexts().getValue("commands.text.cmd_about.loja.info").replace("%pages%", String.valueOf(Emulator.getGameEnvironment().getCatalogManager().catalogPages.size())).replace("%items%", String.valueOf(CatalogManager.catalogItemAmount)) + "\r" +
                     "- "+Emulator.getTexts().getValue("commands.text.cmd_about.mobis")+": " + Emulator.getTexts().getValue("commands.text.cmd_about.mobis.info").replace("%items%", String.valueOf(Emulator.getGameEnvironment().getItemManager().getItems().size())) + "\r\n"
 

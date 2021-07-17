@@ -2,7 +2,7 @@ package com.eu.habbo.galaxyservers.rconcommands;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.messages.rcon.RCONMessage;
-import com.eu.habbo.galaxyservers.GalaxyPanel;
+import com.eu.habbo.galaxyservers.Galaxy;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
@@ -27,9 +27,9 @@ public class ObtemInformacoesCommand extends RCONMessage<ObtemInformacoesCommand
 
         JsonObject result = new JsonObject();
         result.add("onlines", new JsonPrimitive(Emulator.getGameEnvironment().getHabboManager().getOnlineCount()));
-        result.add("pico", new JsonPrimitive(GalaxyPanel.INSTANCE.MaxUsersOn));
+        result.add("pico", new JsonPrimitive(Galaxy.INSTANCE.MaxUsersOn));
         result.add("versaoEmu", new JsonPrimitive(Emulator.version));
-        result.add("versaoPlugin", new JsonPrimitive(GalaxyPanel.INSTANCE.PHBPluginVersion));
+        result.add("versaoPlugin", new JsonPrimitive(Galaxy.INSTANCE.PHBPluginVersion));
         result.add("uptime", new JsonPrimitive(uptime));
 
         this.message = result.toString();

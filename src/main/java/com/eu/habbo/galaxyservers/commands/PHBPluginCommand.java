@@ -1,14 +1,14 @@
 package com.eu.habbo.galaxyservers.commands;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
-import com.eu.habbo.galaxyservers.GalaxyPanel;
+import com.eu.habbo.galaxyservers.Galaxy;
 public class PHBPluginCommand extends Command {
     public PHBPluginCommand() {
         super(null, new String[]{"phbplugin", "phb", "galaxyservers"});
     }
      @Override
     public boolean handle(GameClient gameClient, String[] params) {
-        String message = "<b>GalaxyServers Plugin v"+ GalaxyPanel.INSTANCE.PHBPluginVersion+"</b>\r\n";
+        String message = "<b>GalaxyServers Plugin v"+ Galaxy.INSTANCE.PHBPluginVersion+"</b>\r\n";
         message += "\r" +
                 "Powered by GalaxyServers\n. \r" +
                 "    - WhatsApp:  +55 21 99814-9241" + "\r" +

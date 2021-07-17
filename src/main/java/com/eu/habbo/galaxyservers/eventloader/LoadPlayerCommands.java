@@ -2,7 +2,7 @@ package com.eu.habbo.galaxyservers.eventloader;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.CommandHandler;
-import com.eu.habbo.galaxyservers.GalaxyPanel;
+import com.eu.habbo.galaxyservers.Galaxy;
 import com.eu.habbo.galaxyservers.commands.*;
 import com.eu.habbo.galaxyservers.rconcommands.DesligarEmuladorCommand;
 import com.eu.habbo.galaxyservers.rconcommands.ObtemInformacoesCommand;
@@ -12,7 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class LoadPlayerCommands {
-    private static final Logger LOGGER = LoggerFactory.getLogger(GalaxyPanel.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(Galaxy.class);
 
     public static void loadPlayerCommands() {
         try {

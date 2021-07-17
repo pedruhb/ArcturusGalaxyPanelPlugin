@@ -10,7 +10,7 @@ import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.messages.outgoing.inventory.AddHabboItemComposer;
 import com.eu.habbo.messages.outgoing.inventory.InventoryItemsComposer;
 import com.eu.habbo.messages.outgoing.inventory.InventoryRefreshComposer;
-import com.eu.habbo.galaxyservers.GalaxyPanel;
+import com.eu.habbo.galaxyservers.Galaxy;
 import com.eu.habbo.threading.runnables.QueryDeleteHabboItems;
 import gnu.trove.map.TIntIntMap;
 import gnu.trove.map.hash.TIntIntHashMap;
@@ -28,7 +28,7 @@ public class EmptyInventoryPHBCommand extends Command {
     {
         super(permission, keys);
     }
-    private static final Logger LOGGER = LoggerFactory.getLogger(GalaxyPanel.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(Galaxy.class);
 
     @Override
     public boolean handle(GameClient gameClient, String[] params) throws Exception {
